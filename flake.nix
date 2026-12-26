@@ -25,7 +25,7 @@
           '';
 
           preFixup = ''
-            dir=($releaseDir/build/shdw-*/out)
+            dir=$(dirname "$(find $releaseDir/build -path '*shdw*/out/_shdw' | head -n1)")
             installShellCompletion $dir/shdw.{bash,fish} --zsh $dir/_shdw
             installManPage $dir/shdw*.1
           '';
